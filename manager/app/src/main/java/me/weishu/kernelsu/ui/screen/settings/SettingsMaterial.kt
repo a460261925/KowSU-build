@@ -99,299 +99,60 @@ fun SettingPagerMaterial(
                 SegmentedColumn(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     content = listOf(
-//                        {
-//                            SegmentedSwitchItem(
-//                                icon = Icons.Filled.Update,
-//                                title = stringResource(id = R.string.settings_check_update),
-//                                summary = stringResource(id = R.string.settings_check_update_summary),
-//                                checked = uiState.checkUpdate,
-//                                onCheckedChange = actions.onSetCheckUpdate
-//                            )
-//                        },
                         {
-                            SegmentedSwitchItem(
-                                icon = Icons.Rounded.UploadFile,
-                                title = stringResource(id = R.string.settings_module_check_update),
-                                summary = stringResource(id = R.string.settings_check_update_summary),
-                                checked = uiState.checkModuleUpdate,
-                                onCheckedChange = actions.onSetCheckModuleUpdate
-                            )
-                        }
-                    )
-                )
-            }
-
-            SegmentedColumn(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                content = buildList {
-                    add {
-                        SegmentedDropdownItem(
-                            icon = Icons.Rounded.Dashboard,
-                            title = stringResource(id = R.string.settings_ui_mode),
-                            summary = stringResource(id = R.string.settings_ui_mode_summary),
-                            items = UiMode.entries.map { it.name },
-                            selectedIndex = if (uiState.uiMode == UiMode.Material.value) 1 else 0,
-                            onItemSelected = actions.onSetUiModeIndex
-                        )
-                    }
-                    add {
-                        SegmentedListItem(
-                            onClick = actions.onOpenTheme,
-                            headlineContent = { Text(stringResource(id = R.string.settings_theme)) },
-                            supportingContent = { Text(stringResource(id = R.string.settings_theme_summary)) },
-                            leadingContent = { Icon(Icons.Filled.Palette, stringResource(id = R.string.settings_theme)) },
-                            trailingContent = {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                    null
-                                )
-                            }
-                        )
-                    }
-                }
-            )
-
-            val profileTemplate = stringResource(id = R.string.settings_profile_template)
-            KsuIsValid {
-                SegmentedColumn(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    content = listOf {
-                        SegmentedListItem(
-                            onClick = actions.onOpenProfileTemplate,
-                            headlineContent = { Text(profileTemplate) },
-                            supportingContent = { Text(stringResource(id = R.string.settings_profile_template_summary)) },
-                            leadingContent = { Icon(Icons.Filled.Fence, profileTemplate) },
-                            trailingContent = {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                    null
-                                )
-                            }
-                        )
-                    }
-                )
-            }
-
-            if (uiState.isToolkitInstalled || uiState.isKpatchNextInstalled) KsuIsValid {
-                SegmentedColumn(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    content = buildList {
-                        if (uiState.isToolkitInstalled) add {
                             SegmentedListItem(
-                                onClick = {
-                                    actions.onOpenWebUi("ksu_toolkit", "KernelSU Toolkit")
-                                },
-                                headlineContent = { Text(stringResource(R.string.settings_kernelsu_toolkit)) },
-                                supportingContent = { Text(stringResource(R.string.settings_kernelsu_toolkit_summary)) },
-                                leadingContent = {
-                                    Icon(
-                                        Icons.Filled.Build,
-                                        stringResource(R.string.settings_kernelsu_toolkit)
-                                    )
-                                },
+                                onClick = actions.onOpenTheme,
+                                headlineContent = { Text(stringResource(id = R.string.settings_theme)) },
+                                supportingContent = { Text(stringResource(id = R.string.settings_theme_summary)) },
+                                leadingContent = { Icon(Icons.Filled.Palette, null) },
                                 trailingContent = {
                                     Icon(
-                                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                        null
+                                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                        contentDescription = null
                                     )
                                 }
-                            )
-                        }
-                        if (uiState.isKpatchNextInstalled) add {
-                            SegmentedListItem(
-                                onClick = {
-                                    actions.onOpenWebUi("KPatch-Next", "KPatch-Next")
-                                },
-                                headlineContent = { Text(stringResource(R.string.settings_kpatch_next)) },
-                                supportingContent = { Text(stringResource(R.string.settings_kpatch_next_summary)) },
-                                leadingContent = {
-                                    Icon(
-                                        Icons.Filled.Build,
-                                        stringResource(R.string.settings_kpatch_next)
-                                    )
-                                },
-                                trailingContent = {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                                        null
-                                    )
-                                }
-                            )
-                        }
-                    }
-                )
-            }
-
-            KsuIsValid {
-                val suCompatModeItems = listOf(
-                    stringResource(id = R.string.settings_mode_enable_by_default),
-                    stringResource(id = R.string.settings_mode_disable_until_reboot),
-                    stringResource(id = R.string.settings_mode_disable_always),
-                )
-
-                SegmentedColumn(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    content = listOf(
-                        {
-                            val suSummary = when (uiState.suCompatStatus) {
-                                "unsupported" -> stringResource(id = R.string.feature_status_unsupported_summary)
-                                "managed" -> stringResource(id = R.string.feature_status_managed_summary)
-                                else -> stringResource(id = R.string.settings_sucompat_summary)
-                            }
-                            SegmentedDropdownItem(
-                                icon = Icons.Filled.RemoveModerator,
-                                title = stringResource(id = R.string.settings_sucompat),
-                                summary = suSummary,
-                                items = suCompatModeItems,
-                                enabled = uiState.suCompatStatus == "supported",
-                                selectedIndex = uiState.suCompatMode,
-                                onItemSelected = actions.onSetSuCompatMode
-                            )
-                        },
-                        {
-                            val umountSummary = when (uiState.kernelUmountStatus) {
-                                "unsupported" -> stringResource(id = R.string.feature_status_unsupported_summary)
-                                "managed" -> stringResource(id = R.string.feature_status_managed_summary)
-                                else -> stringResource(id = R.string.settings_kernel_umount_summary)
-                            }
-                            SegmentedSwitchItem(
-                                icon = Icons.Filled.RemoveCircle,
-                                title = stringResource(id = R.string.settings_kernel_umount),
-                                summary = umountSummary,
-                                enabled = uiState.kernelUmountStatus == "supported",
-                                checked = uiState.isKernelUmountEnabled,
-                                onCheckedChange = actions.onSetKernelUmountEnabled
-                            )
-                        },
-                        {
-                            val sulogSummary = when (uiState.sulogStatus) {
-                                "unsupported" -> stringResource(id = R.string.feature_status_unsupported_summary)
-                                "managed" -> stringResource(id = R.string.feature_status_managed_summary)
-                                else -> stringResource(id = R.string.settings_sulog_summary)
-                            }
-                            SegmentedSwitchItem(
-                                icon = Icons.AutoMirrored.Filled.Article,
-                                title = stringResource(id = R.string.settings_sulog),
-                                summary = sulogSummary,
-                                enabled = uiState.sulogStatus == "supported",
-                                checked = uiState.isSulogEnabled,
-                                onCheckedChange = actions.onSetSulogEnabled
-                            )
-                        },
-                        {
-                            val adbRootSummary = when (uiState.adbRootStatus) {
-                                "unsupported" -> stringResource(id = R.string.feature_status_unsupported_summary)
-                                "managed" -> stringResource(id = R.string.feature_status_managed_summary)
-                                else -> stringResource(id = R.string.settings_adb_root_summary)
-                            }
-                            SegmentedSwitchItem(
-                                icon = Icons.Filled.Adb,
-                                title = stringResource(id = R.string.settings_adb_root),
-                                summary = adbRootSummary,
-                                enabled = uiState.adbRootStatus == "supported",
-                                checked = uiState.isAdbRootEnabled,
-                                onCheckedChange = actions.onSetAdbRootEnabled
-                            )
-                        },
-                        {
-                            val avcSpoofSummary = when (uiState.avcSpoofStatus) {
-                                "unsupported" -> stringResource(id = R.string.feature_status_unsupported_summary)
-                                "managed" -> stringResource(id = R.string.feature_status_managed_summary)
-                                else -> stringResource(id = R.string.settings_avc_spoof_summary)
-                            }
-                            SegmentedSwitchItem(
-                                icon = Icons.Filled.EditNote,
-                                title = stringResource(id = R.string.settings_avc_spoof),
-                                summary = avcSpoofSummary,
-                                enabled = uiState.avcSpoofStatus == "supported",
-                                checked = uiState.isAvcSpoofEnabled,
-                                onCheckedChange = actions.onSetAvcSpoofEnabled
-                            )
-                        },
-                    )
-                )
-
-                SegmentedColumn(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    content = listOf(
-                        {
-                            SegmentedSwitchItem(
-                                icon = Icons.Filled.FolderDelete,
-                                title = stringResource(id = R.string.settings_umount_modules_default),
-                                summary = stringResource(id = R.string.settings_umount_modules_default_summary),
-                                checked = uiState.isDefaultUmountModules,
-                                onCheckedChange = actions.onSetDefaultUmountModules
-                            )
-                        },
-                        {
-                            SegmentedSwitchItem(
-                                icon = Icons.Filled.DeveloperMode,
-                                title = stringResource(id = R.string.enable_web_debugging),
-                                summary = stringResource(id = R.string.enable_web_debugging_summary),
-                                checked = uiState.enableWebDebugging,
-                                onCheckedChange = actions.onSetEnableWebDebugging
                             )
                         },
                         {
                             SegmentedSwitchItem(
                                 icon = Icons.Filled.ElectricalServices,
-                                title = stringResource(id = R.string.settings_auto_jailbreak),
-                                summary = stringResource(id = R.string.settings_auto_jailbreak_summary),
+                                title = stringResource(id = R.string.settings_auto_initialize),
+                                summary = stringResource(id = R.string.settings_auto_initialize_summary),
                                 enabled = uiState.isLateLoadMode,
                                 checked = uiState.autoJailbreak,
                                 onCheckedChange = actions.onSetAutoJailbreak
                             )
-                        }
-                    )
-                )
-            }
-
-            if (uiState.isLkmMode) {
-                SegmentedColumn(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                    content = listOf(
+                        },
                         {
-                            val uninstall = stringResource(id = R.string.settings_uninstall)
-                            SegmentedListItem(
-                                onClick = { showUninstallDialog.value = true },
-                                enabled = !uiState.isLateLoadMode,
-                                headlineContent = { Text(uninstall) },
-                                leadingContent = { Icon(Icons.Filled.Delete, uninstall) }
+                            SegmentedSwitchItem(
+                                icon = Icons.Filled.ElectricalServices,
+                                title = stringResource(id = R.string.settings_login_spirit),
+                                summary = stringResource(id = R.string.settings_login_spirit_auto_restart_game_summary),
+                                checked = uiState.loginSpiritAutoRestartGame,
+                                onCheckedChange = actions.onSetLoginSpiritAutoRestartGame
                             )
-                        }
+                        },
+                        {
+                            SegmentedSwitchItem(
+                                icon = Icons.Filled.Build,
+                                title = stringResource(id = R.string.settings_auto_modify_model),
+                                summary = stringResource(id = R.string.settings_auto_modify_model_summary),
+                                checked = uiState.autoExecuteOppoPad4ProModule,
+                                onCheckedChange = actions.onSetAutoExecuteOppoPad4ProModule
+                            )
+                        },
+                        {
+                            SegmentedSwitchItem(
+                                icon = Icons.Filled.ElectricalServices,
+                                title = stringResource(id = R.string.settings_anti_mistouch),
+                                summary = stringResource(id = R.string.settings_anti_mistouch_summary),
+                                checked = uiState.antiMistouch,
+                                onCheckedChange = actions.onSetAntiMistouch
+                            )
+                        },
                     )
                 )
             }
-
-            SegmentedColumn(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                content = listOf(
-                    {
-                        SegmentedListItem(
-                            onClick = { showBottomSheet = true },
-                            headlineContent = { Text(stringResource(id = R.string.send_log)) },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Filled.BugReport,
-                                    stringResource(id = R.string.send_log)
-                                )
-                            },
-                        )
-                    },
-                    {
-                        SegmentedListItem(
-                            onClick = actions.onOpenAbout,
-                            headlineContent = { Text(stringResource(id = R.string.about)) },
-                            leadingContent = {
-                                Icon(
-                                    Icons.Filled.ContactPage,
-                                    stringResource(id = R.string.about)
-                                )
-                            },
-                        )
-                    }
-                )
-            )
             Spacer(modifier = Modifier.height(8.dp))
 
             if (showBottomSheet) {
