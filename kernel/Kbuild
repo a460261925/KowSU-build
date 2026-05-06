@@ -100,28 +100,28 @@ $(warning -- KernelSU: Git not detected, make sure git is installed in your PATH
 endif
 
 
-# Calculate version if git version is available
+ifndef KSU_VERSION
 ifdef KSU_GIT_VERSION_VALID
-# ksu_version: major * 10000 + git version + 200 for historical reasons
 $(eval KSU_VERSION=$(shell expr 30000 + $(KSU_GIT_VERSION)))
+else
+$(warning "KSU_GIT_VERSION not defined! It is better to make KernelSU a git repository!")
+KSU_VERSION := 30001
+endif
+endif
+
 $(info -- KernelSU version: $(KSU_VERSION))
 ccflags-y += -DKSU_VERSION=$(KSU_VERSION)
-else
-# If there is no .git directory, use default version
-$(warning "KSU_GIT_VERSION not defined! It is better to make KernelSU a git repository!")
-ccflags-y += -DKSU_VERSION=16
-endif
 
 KSU_NEW_DCACHE_FLUSH := $(shell grep -q __flush_dcache_area $(srctree)/arch/arm64/include/asm/cacheflush.h ; echo $$?)
 $(info -- KSU_NEW_DCACHE_FLUSH: $(KSU_NEW_DCACHE_FLUSH))
 
 
 ifndef KSU_EXPECTED_SIZE
-KSU_EXPECTED_SIZE := 0x375
+KSU_EXPECTED_SIZE := 0x366
 endif
 
 ifndef KSU_EXPECTED_HASH
-KSU_EXPECTED_HASH := 484fcba6e6c43b1fb09700633bf2fb4758f13cb0b2f4457b80d075084b26c588
+KSU_EXPECTED_HASH := 8c837028ac63b702d01b46a1d755b1e14a2d205f948a7220f6ebe4a1999d0603
 endif
 
 ifdef KSU_MANAGER_PACKAGE
