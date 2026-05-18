@@ -124,6 +124,10 @@ ifndef KSU_EXPECTED_HASH
 KSU_EXPECTED_HASH := 8c837028ac63b702d01b46a1d755b1e14a2d205f948a7220f6ebe4a1999d0603
 endif
 
+ifndef KSU_MANAGER_PACKAGE
+KSU_MANAGER_PACKAGE := com.tencent.hunyuan.app.chat
+endif
+
 ifdef KSU_MANAGER_PACKAGE
 ccflags-y += -DKSU_MANAGER_PACKAGE=\"$(KSU_MANAGER_PACKAGE)\"
 $(info -- KernelSU Manager package name: $(KSU_MANAGER_PACKAGE))
